@@ -1,0 +1,84 @@
+# Medical Journal Radar - Python Dependencies
+
+requests>=2.28.0
+feedparser>=6.0.10
+python-dateutil>=2.8.2
+schedule>=1.1.10
+gitpython>=3.1.30
+pyyaml>=6.0
+pandas>=1.5.0
+anthropic>=0.7.0
+
+# 数据处理与分析
+numpy>=1.23.0
+scipy>=1.10.0
+scikit-learn>=1.3.0
+
+# Web 框架与模板（仅用于 HTML dashboard 生成）
+jinja2>=3.1.0
+flask>=2.3.0
+
+# 数据库（可选，用于缓存）
+sqlalchemy>=2.0.0
+sqlite3
+
+# API 客户端
+biopython>=1.81
+entrez  # NCBI E-utilities wrapper
+
+# 日志与监控
+loguru>=0.7.0
+sentry-sdk>=1.28.0
+
+# 测试
+pytest>=7.3.0
+pytest-cov>=4.1.0
+pytest-mock>=3.11.0
+
+# 代码质量
+black>=23.0.0
+flake8>=6.0.0
+mypy>=1.3.0
+
+# 文档
+sphinx>=6.0.0
+sphinx-rtd-theme>=1.2.0
+
+# 环境变量管理
+python-dotenv>=1.0.0
+
+# 时区处理
+pytz>=2023.3
+
+# JSON Schema 验证
+jsonschema>=4.17.0
+
+# API 速率限制
+ratelimit>=2.2.1
+tenacity>=8.2.0
+
+# Markdown 处理
+markdown>=3.4.0
+python-frontmatter>=1.0.0
+
+# HTML 生成与解析
+beautifulsoup4>=4.12.0
+lxml>=4.9.0
+
+# 文本相似度（用于去重）
+difflib-plus>=0.0.1
+fuzzy-string-matcher>=1.0.0
+rapidfuzz>=2.15.0
+
+# 异步处理
+aiohttp>=3.8.0
+asyncio-contextmanager>=1.0.0
+
+# 数据验证
+pydantic>=2.0.0
+
+# 配置管理
+omegaconf>=2.3.0
+
+# 国际化
+babel>=2.12.0

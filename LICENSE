@@ -1,0 +1,39 @@
+MIT License
+
+Copyright (c) 2026 Rosie
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+---
+
+本项目为医学专业人士（临床医生、研究生）设计，旨在自动化医学期刊信息筛选与知识沉淀。
+
+使用本项目的代码或数据时，请遵循以下原则：
+
+1. 学术诚信：引用原始论文时，尊重原作者版权
+2. 临床安全：生成的临床建议仅供参考，最终决策权在医生/患者手中
+3. 数据隐私：不在 GitHub 上共享敏感医学数据或患者信息
+
+---
+
+**联系方式**: 
+如有问题或建议，欢迎提交 Issue 或 Pull Request。
+
+**致谢**: 
+感谢所有在医学期刊上发表重要发现的研究者，也感谢 NCBI/PubMed 提供免费的文献检索服务。

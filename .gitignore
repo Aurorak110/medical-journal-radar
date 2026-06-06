@@ -1,0 +1,129 @@
+# 环境变量
+.env
+.env.local
+.env.*.local
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+
+# 虚拟环境
+venv/
+env/
+ENV/
+env.bak/
+venv.bak/
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.DS_Store
+.vs/
+
+# 测试与覆盖率
+.pytest_cache/
+.coverage
+htmlcov/
+.tox/
+coverage.xml
+
+# 日志
+*.log
+logs/
+
+# 缓存
+*.cache
+.cache/
+*.pickle
+*.pkl
+
+# 临时文件
+tmp/
+temp/
+*.tmp
+
+# Git 相关
+.git/
+.gitkeep
+
+# 敏感信息
+secrets/
+credentials/
+api_keys/
+
+# 知识库（数据目录）
+# 注意：这些目录应该单独使用 obsidian-git 管理
+# data/knowledge_base/ 不上传到此仓库，保存在本地 Obsidian Vault
+
+# 大型文件
+*.pdf
+*.docx
+*.xlsx
+*.zip
+
+# 仅限本地的配置
+_config.local.yml
+settings.local.json
+
+# Node modules（如使用 React 构建 Dashboard）
+node_modules/
+npm-debug.log
+yarn-error.log
+
+# 操作系统
+.DS_Store
+Thumbs.db
+.Spotlight-V100
+.Trashes
+
+# 实例数据
+examples/data/
+
+# 生成的文件
+dist/
+build/
+*.egg-info/
+.eggs/
+
+# 编译文件
+*.pyc
+*.pyo
+
+# 数据库文件（本地缓存）
+*.db
+*.sqlite
+*.sqlite3
+
+# 大型数据文件
+data/cache/large_*.json
+data/cache/*.pkl
+
+# Azure / Cloud 相关
+.cloud/
+cloud-credentials.json
+
+# 备份文件
+*.bak
+*.backup
+*~

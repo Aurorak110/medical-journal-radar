@@ -1,0 +1,279 @@
+# Medical Journal Radar - 全局配置文件
+# 修改此文件来自定义评分权重、期刊列表等
+
+system:
+  data_root: "C:\\Users\\admin\\Documents\\codex\\医学期刊学习"
+  language: "zh_CN"
+  timezone: "Asia/Shanghai"
+  environment: "production"  # production / development / test
+
+pubmed:
+  enabled: true
+  api_key: "${PUBMED_API_KEY}"  # 从环境变量读取
+  base_url: "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/"
+  
+  # 检索关键词（按优先级）
+  keywords:
+    - journal: "NEJM OR Lancet OR JAMA OR BMJ OR \"Nature Medicine\""
+      priority: 1
+    - journal: "\"Blood\" AND (hematology OR oncology OR thrombosis)"
+      priority: 1
+    - journal: "Lancet Oncology OR \"JAMA Oncology\" OR \"Journal of Clinical Oncology\""
+      priority: 1
+    - journal: "\"Nature\" OR \"Nature Immunology\" OR \"Nature Cell Biology\""
+      priority: 2
+    - journal: "\"Circulation\" OR \"Heart\""
+      priority: 2
+    - journal: "\"Pediatrics\" OR \"New England Journal of Medicine\""
+      priority: 2
+  
+  lookback_hours: 24
+  max_results: 500
+  email: "${PUBMED_EMAIL}"  # NCBI 要求的邮箱
+
+scoring:
+  # 评分系统总分
+  total_points: 100
+  
+  # 启用特殊功能
+  enabled: true
+  dynamic_weights: true        # 按文章类型调整权重
+  temporal_decay: true         # 应用时间衰减
+  penalty_system: true         # 应用缺陷减分
+  
+  deduplication:
+    method: "doi_pmid_fuzzy"   # doi_pmid_fuzzy / title_match / full_text
+    enabled: true
+    fuzzy_threshold: 0.92      # 标题相似度阈值
+    cache_dir: "data/cache/"
+  
+  # 基础权重（可被 dynamic_weights 覆盖）
+  default_weights:
+    evidence_strength: 0.30
+    clinical_impact: 0.25
+    novelty: 0.15
+    applicability: 0.15
+    safety_relevant: 0.10
+    learning_relevance: 0.05
+  
+  # 动态权重配置
+  dynamic_weights_config:
+    drug_studies:
+      evidence_strength: 0.35
+      clinical_impact: 0.28
+      novelty: 0.12
+      applicability: 0.08
+      safety_relevant: 0.15    # 提升
+      learning_relevance: 0.02
+    
+    basic_science:
+      evidence_strength: 0.20
+      clinical_impact: 0.15
+      novelty: 0.25            # 提升
+      applicability: 0.10
+      safety_relevant: 0.05
+      learning_relevance: 0.25 # 提升（对 PhD 候选人）
+    
+    observational:
+      evidence_strength: 0.20
+      clinical_impact: 0.25
+      novelty: 0.15
+      applicability: 0.20      # 提升
+      safety_relevant: 0.15
+      learning_relevance: 0.05
+    
+    guideline:
+      evidence_strength: 0.25
+      clinical_impact: 0.30    # 提升
+      novelty: 0.10
+      applicability: 0.20      # 提升
+      safety_relevant: 0.10
+      learning_relevance: 0.05
+  
+  # 时间衰减配置
+  temporal_decay:
+    guideline:
+      no_decay_years: 5
+      decay_rate_per_year: 0.02
+    
+    large_rct:
+      sample_size_threshold: 1000
+      no_decay_years: 3
+      decay_years_2: 5
+      decay_rate_years_3_5: 0.05
+      decay_rate_after_5: 0.15
+    
+    small_studies:
+      no_decay_years: 1
+      decay_years_max: 3
+      decay_rate_per_year: 0.10
+
+classification:
+  # 分级阈值
+  a_threshold: 80
+  b_threshold: 60
+  c_rest: true
+  
+  # 每日目标数量
+  target_per_day:
+    a_class: 3
+    b_class: 8
+    c_class: 15
+  
+  # 分级名称（中文）
+  names:
+    a: "A 类（必须精读）"
+    b: "B 类（值得浏览）"
+    c: "C 类（存档观察）"
+
+automation:
+  # 时间表配置
+  daily_job_time: "08:00"
+  weekly_job_day: "Sunday"
+  weekly_job_time: "20:00"
+  monthly_job_day: "last_day_of_month"
+  monthly_job_time: "20:00"
+  
+  # 自动化功能
+  auto_git_push: true
+  git_push_time: "21:00"
+  auto_email_alert: false
+  email_alert_on_error: true
+  
+  # 超时设置
+  pubmed_fetch_timeout: 30
+  scoring_timeout: 60
+  dashboard_build_timeout: 30
+  total_job_timeout: 300  # 5 分钟
+
+obsidian:
+  enabled: true
+  vault_path: "C:\\Users\\admin\\Documents\\codex\\医学期刊学习"
+  
+  # 自动链接生成
+  auto_link_templates: true
+  create_backlinks: true
+  use_wikilinks: true
+  
+  # Git 同步配置
+  git_auto_commit: true
+  git_auto_push: true
+  git_commit_time: "21:00"
+  
+  # 标签配置
+  tag_system: true
+  tag_prefix: ""
+  tags:
+    - "medical"
+    - "journal"
+    - "reading"
+
+lmchk:
+  enabled: true
+  
+  # LMCHK 相关文章标记
+  tag_relevant_articles: true
+  tag_name: "#LMCHK"
+  
+  # 考科映射
+  exam_subjects:
+    - "Internal Medicine"
+    - "Surgery"
+    - "Pediatrics"
+    - "Obstetrics and Gynecology"
+    - "Psychiatry"
+    - "Orthopedics"
+    - "Ophthalmology"
+    - "ENT"
+    - "Emergency Medicine"
+    - "Critical Care"
+    - "Medical Ethics and Law"
+    - "Pharmacology"
+    - "Epidemiology"
+    - "Public Health"
+    - "Pathology"
+    - "Microbiology"
+
+output:
+  # 输出目录
+  markdown_root: "01_每日雷达"
+  deepread_root: "02_A类精读卡"
+  topic_root: "03_专题库"
+  weekly_root: "04_每周回顾"
+  monthly_root: "05_每月总结"
+  tracking_root: "06_临床应用追踪"
+  progress_root: "07_学习进度"
+  
+  # 输出格式
+  dashboard_path: "dashboard.html"
+  index_path: "00_INDEX.md"
+  
+  # 文件命名约定
+  daily_radar_format: "{date}_医学期刊雷达.md"
+  deepread_card_format: "{date}_{topic}_{title}.md"
+  weekly_review_format: "{year}-W{week}_周回顾.md"
+  monthly_summary_format: "{year}-{month}_月总结.md"
+
+quality_control:
+  # QA 检查规则
+  enable_deduplication_check: true
+  enable_score_variance_check: true
+  enable_link_validation: true
+  enable_yaml_validation: true
+  
+  # 检查阈值
+  max_score_variance: 15          # A 类文章评分标准差
+  max_daily_increase: 1.10        # 每日与前日数量比
+  min_link_validity: 0.95         # 有效链接比例
+  
+  # 清理规则
+  archive_old_c_class_days: 180
+  auto_cleanup_enabled: true
+
+logging:
+  level: "INFO"  # DEBUG / INFO / WARNING / ERROR
+  format: "%(asctime)s - %(name)s - %(levelname)s - %(message)s"
+  log_dir: "logs/"
+  max_log_size_mb: 100
+  keep_log_days: 30
+
+security:
+  # API 密钥管理
+  store_keys_in_env: true        # 从环境变量而非文件读取敏感信息
+  allowed_domains:               # 允许的域名（防止注入）
+    - "pubmed.ncbi.nlm.nih.gov"
+    - "eutils.ncbi.nlm.nih.gov"
+    - "api.github.com"
+
+# 针对不同用户场景的预设配置
+profiles:
+  # 临床医生档案
+  clinician:
+    lmchk_enabled: false
+    learning_relevance_weight: 0.05
+    clinical_impact_weight: 0.30
+    applicability_weight: 0.20
+  
+  # LMCHK 考生档案
+  lmchk_candidate:
+    lmchk_enabled: true
+    learning_relevance_weight: 0.15
+    clinical_impact_weight: 0.25
+    evidence_strength_weight: 0.35
+  
+  # PhD 学生档案
+  phd_student:
+    novelty_weight: 0.25
+    learning_relevance_weight: 0.25
+    basic_science_preference: true
+    temporal_decay_disabled_for_fundamental: true
+
+---
+
+# 注意事项：
+# 1. 修改此文件后，需重启脚本使配置生效
+# 2. 所有路径推荐使用双斜杠 (\\) 或正斜杠 (/)，避免转义问题
+# 3. 环境变量用 ${VAR_NAME} 表示，将从 .env 文件读取
+# 4. 本文件应版本控制（上传到 GitHub），但不应包含敏感信息
+
+# 最后更新: 2026-05-15
